@@ -1,0 +1,74 @@
+Base case 1: gamma=1, 1 distinct squared entries
+Base case 4: gamma=8515, 16 distinct squared entries
+Base case 6: gamma=18500, 36 distinct squared entries
+Base case 7: gamma=212521, 49 distinct squared entries
+Running finite/replay_original.py
+September source reproduced order 5 at t=2
+September source reproduced order 8 at t=2
+September source reproduced order 9 at t=2
+September source reproduced order 10 at t=2
+September source reproduced order 11 at t=2
+September source reproduced order 12 at t=2
+September source reproduced order 13 at t=2
+September source reproduced order 14 at t=2
+September source reproduced order 15 at t=2
+September source reproduced order 16 at t=2
+September source reproduced order 18 at t=2
+September source reproduced order 19 at t=2
+September source reproduced order 22 at t=2
+Running finite/verify_families.py
+order 5: degree 4, 17 exact interpolation points; both Gram identities and both diagonals at t=2, 25 distinct squares
+order 8: degree 8, 33 exact interpolation points; both Gram identities and both diagonals at t=2, 64 distinct squares
+order 9: degree 2, 9 exact interpolation points; both Gram identities and both diagonals at t=2, 81 distinct squares
+order 10: degree 8, 33 exact interpolation points; both Gram identities and both diagonals at t=2, 100 distinct squares
+order 11: degree 8, 33 exact interpolation points; both Gram identities and both diagonals at t=2, 121 distinct squares
+order 12: degree 2, 9 exact interpolation points; both Gram identities and both diagonals at t=2, 144 distinct squares
+order 13: degree 2, 9 exact interpolation points; both Gram identities and both diagonals at t=2, 169 distinct squares
+order 14: degree 8, 33 exact interpolation points; both Gram identities and both diagonals at t=2, 196 distinct squares
+order 15: degree 2, 9 exact interpolation points; both Gram identities and both diagonals at t=2, 225 distinct squares
+order 16: degree 2, 9 exact interpolation points; both Gram identities and both diagonals at t=2, 256 distinct squares
+order 18: degree 2, 9 exact interpolation points; both Gram identities and both diagonals at t=2, 324 distinct squares
+order 19: degree 2, 9 exact interpolation points; both Gram identities and both diagonals at t=2, 361 distinct squares
+order 22: degree 2, 9 exact interpolation points; both Gram identities and both diagonals at t=2, 484 distinct squares
+PASS: all 13 families, including all 12 orders outside Theorem B between 8 and 22.
+Running proposition-4/euler-prop4-symbolic.py
+SymPy 1.14.0
+PASS signed four-cycle / q
+PASS signed four-cycle / q∘r
+PASS four-cycle contribution = 2g
+PASS signed harmonic six-cycle / q
+PASS signed harmonic six-cycle / q∘r
+PASS odd middle / q
+PASS odd middle / q∘r
+PASS even core / q
+PASS even core / q∘r
+Both permutation defects equal 4*N*(K0 + sum_B(N*P_B - kappa*c_B)).
+Running theorem-b/check_coefficients.py
+class 0: 400 cells, 159600 signed comparisons
+  integer root -> number of signed collisions: {-20: 1, -6: 171, -5: 1, -4: 1, 0: 3800, 2: 1, 4: 47, 8: 34, 14: 1}
+  positive roots in the dimension class: [4, 8]
+class 1: 289 cells, 83232 signed comparisons
+  integer root -> number of signed collisions: {0: 2312, 2: 120, 4: 16}
+  positive roots in the dimension class: []
+class 2: 676 cells, 456300 signed comparisons
+  integer root -> number of signed collisions: {-56: 1, -50: 2, -32: 2, -24: 3, -20: 3, -16: 23, -10: 2, -8: 319, -7: 2, -6: 1, -5: 2, -4: 51, -3: 2, -2: 24, -1: 9, 0: 8450, 1: 18, 2: 66, 3: 2, 4: 72, 5: 2, 6: 4, 8: 66, 10: 4, 12: 1, 15: 2, 16: 6, 20: 2, 24: 5, 40: 2, 48: 1, 56: 2}
+  positive roots in the dimension class: [2, 6, 10]
+class 3: 529 cells, 279312 signed comparisons
+  integer root -> number of signed collisions: {-26: 1, -22: 2, -10: 2, -6: 1, -4: 2, -2: 42, -1: 27, 0: 5819, 1: 26, 2: 252, 4: 23, 6: 2, 26: 1}
+  positive roots in the dimension class: []
+PASS: 978444 signed comparisons; no in-range ambient identities.
+Running theorem-b/check_interpolation.py
+class 0: 159600 signed comparisons
+  integer root -> number of signed collisions: {-20: 1, -6: 171, -5: 1, -4: 1, 0: 3800, 2: 1, 4: 47, 8: 34, 14: 1}
+  positive roots in the dimension class: [4, 8]
+class 1: 83232 signed comparisons
+  integer root -> number of signed collisions: {0: 2312, 2: 120, 4: 16}
+  positive roots in the dimension class: []
+class 2: 456300 signed comparisons
+  integer root -> number of signed collisions: {-56: 1, -50: 2, -32: 2, -24: 3, -20: 3, -16: 23, -10: 2, -8: 319, -7: 2, -6: 1, -5: 2, -4: 51, -3: 2, -2: 24, -1: 9, 0: 8450, 1: 18, 2: 66, 3: 2, 4: 72, 5: 2, 6: 4, 8: 66, 10: 4, 12: 1, 15: 2, 16: 6, 20: 2, 24: 5, 40: 2, 48: 1, 56: 2}
+  positive roots in the dimension class: [2, 6, 10]
+class 3: 279312 signed comparisons
+  integer root -> number of signed collisions: {-26: 1, -22: 2, -10: 2, -6: 1, -4: 2, -2: 42, -1: 27, 0: 5819, 1: 26, 2: 252, 4: 23, 6: 2, 26: 1}
+  positive roots in the dimension class: []
+PASS: 978444 signed comparisons using interpolation.
+PASS: finite certificates and symbolic identities. See Theorem B and Corollary 5 of the paper for the uniform proof and classification.
