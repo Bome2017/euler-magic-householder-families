@@ -1,0 +1,766 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array}
+\usepackage[letterpaper,hmargin=1.03in,top=0.96in,bottom=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Householder Families of Proper Euler Magic Matrices},pdfauthor={Sanjit Singh Mehat}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{theoremA}{Theorem}
+\renewcommand{\thetheoremA}{A}
+\newtheorem{theoremB}{Theorem}
+\renewcommand{\thetheoremB}{B}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\title{Householder Families of Proper Euler Magic Matrices}
+\author{Sanjit Singh Mehat}
+\address{Independent Researcher}
+\date{22 September 2026. Revised 6 December 2026 and 11 December 2026.}
+\begin{document}
+\begin{abstract}
+For every $n\ge8$ we construct a nonconstant polynomial family of Euler
+magic matrices from two Householder reflections and a permutation. Its
+squared entries are pairwise distinct away from finitely many real parameters.
+For every $n\ge15$ the defining vector has degree at most two and the
+matrix entries have degree at most four. A quadratic change of parameter
+gives a family proper at every real parameter. The construction
+extends a family of P. M\"uller in order five. Signed cycles reduce the
+two diagonal conditions to one quartic. In orders $n=4m+1$ with $m\ge4$,
+this balanced quartic is unirational over $\Q$ and its proper rational
+points are Zariski dense. Together with the small orders the construction
+gives an independent proof that a proper integer Euler magic matrix of
+positive order $n$ exists exactly when $n=1$ or $n\ge4$.
+\end{abstract}
+\maketitle
+
+\section{Setting and result}
+Indices run over $\{0,\ldots,n-1\}$, and $r(i)=n-1-i$ is reversal.
+A matrix $M$ over $\Q$ or $\mathbb R$ is \emph{Euler magic} if, for some
+$\gamma\ne0$,
+\[
+ M M^{\mathsf T}=\gamma I,\qquad
+ \sum_i M_{i,i}^2=\sum_i M_{i,r(i)}^2=\gamma.
+\]
+It is \emph{proper} if its $n^2$ squared entries are pairwise distinct.
+Euler's order-four matrix and M\"uller's order-eight octonion families
+give classical and recent examples, respectively. M\"uller also proved
+nonexistence over $\Q$ at order three~\cite{muller}.
+Kominers constructed a proper order-five matrix by a coordinate
+rotation~\cite{kominers}, and explicit integer examples in order six
+are given in~\cite{six}. The author's tensor construction already gives a
+proper order-nine matrix and examples in higher powers of three~\cite{tensor}.
+In order nine the result below gives a polynomial family in the prescribed
+two-reflection form.
+
+For a column vector $v$ put $c=v^{\mathsf T}v$, $s=\sum_i v_i$ and
+$H(v)=cI-2vv^{\mathsf T}$. Thus $H(v)^2=c^2I$. Write
+$\mathbf1=(1,\ldots,1)^{\mathsf T}$ and $A=H(\mathbf1)H(v)$. Our
+permutation convention is $M_q(v)_{ij}=A_{i,q(j)}$. It gives
+$M_q(v)M_q(v)^{\mathsf T}=n^2c^2I$ for every $q$.
+
+\begin{theorem}\label{thm:families}
+Let $n=5$ or $n\ge8$. There are a permutation $q_n$ and a vector
+$v_n(t)\in\Z[t]^n$ whose coordinates have no common complex zero,
+such that $M_{q_n}(v_n(t))$ is Euler magic for every real $t$, with
+$\gamma(t)=n^2(v_n(t)^{\mathsf T}v_n(t))^2$. The Gram and both diagonal
+identities hold in $\Z[t]$. The matrix is proper for all but finitely many
+$t\in\mathbb R$, and its members vary up to scalar multiplication.
+The vector can be chosen of degree at most eight throughout this range
+and at most two whenever $n\ge15$.
+\end{theorem}
+
+At integral $t$ the entries are integers. At $t=a/b\in\Q$ with $b\ne0$,
+one may replace $v_n(a/b)$ by $b^e v_n(a/b)$, where $e=\deg v_n$. The resulting matrix is integral and $H(\lambda v)=\lambda^2H(v)$.
+The order-five family is due to P. M\"uller (personal communication,
+September 2026). The extension to every $n\ge8$ is the subject of this paper.
+
+M\"uller also informed the author in September 2026 that S. D. Kominers had
+obtained a construction in every order $n\ge6$, using Givens transformations
+on the left and right. The Householder argument below was developed from
+M\"uller's order-five family. Combining it with the small-order witnesses gives
+an independent proof of the existence classification
+(Corollary~\ref{cor:class}), including an individual order-seven matrix.
+Corollary~\ref{cor:real} gives properness at every real parameter for the
+polynomial families in order five and every order at least eight.
+
+The two quartic diagonal conditions are derived in Section~\ref{sec:quartics}.
+Proposition~\ref{prop:block} identifies their common value on balanced
+blocks. With at least four free blocks, Theorem~\ref{thm:uniform} gives a
+uniform proof of properness. Section~\ref{sec:finite} supplies polynomial
+certificates for each smaller dimension required by Theorem~\ref{thm:families}.
+\section{Two quartics}
+\label{sec:quartics}
+
+\begin{lemma}\label{lem:quartics}
+Put $w_i=nv_i-2s$. The entries of $A=H(\mathbf 1)H(v)$ are
+\begin{equation}\label{eq:entries}
+ A_{ij}=nc\,\delta_{ij}-2(c+w_i v_j)
+       =(n\delta_{ij}-2)c-2n v_i v_j+4s v_j .
+\end{equation}
+If $F$ is the fixed-point set of a permutation $\sigma$, its diagonal defect is
+\begin{align*}
+ D_\sigma(v)
+ &=\sum_i A_{i,\sigma(i)}^2-n^2 c^2 \\
+ &= n^2c^2(|F|-1)-4nc\sum_{i\in F}(c+w_i v_i)
+      +4\sum_i(c+w_i v_{\sigma(i)})^2 .
+\end{align*}
+Thus $M_q(v)$ is Euler magic if and only if $c\ne0$ and
+$D_q(v)=D_{q\circ r}(v)=0$.
+\end{lemma}
+
+\begin{proof}
+Let $J=\mathbf 1\mathbf 1^{\mathsf T}$. Multiplying $H(\mathbf 1)=nI-2J$
+by $H(v)=cI-2vv^{\mathsf T}$ gives \eqref{eq:entries}, since
+$Jv=s\mathbf 1$. Squaring the entries $A_{i,\sigma(i)}$ and collecting
+the terms containing $\delta_{i,\sigma(i)}$ gives the defect.
+The main diagonal selects $\sigma=q$ and the antidiagonal selects
+$\sigma=q\circ r$.
+\end{proof}
+
+\begin{lemma}[Inverse lemma]\label{lem:inverse}
+For every permutation $\sigma$,
+\[
+ D_\sigma-D_{\sigma^{-1}}=-16ns E_\sigma,\qquad
+ E_\sigma=\sum_i v_i\bigl(v_{\sigma(i)}^2-v_{\sigma^{-1}(i)}^2\bigr).
+\]
+A four-cycle carrying $a\longrightarrow b\longrightarrow c
+\longrightarrow d\longrightarrow a$ contributes
+$-(a-c)(b-d)(a+c-b-d)$ to $E_\sigma$.
+\end{lemma}
+
+\begin{proof}
+The permutations $\sigma$ and $\sigma^{-1}$ have the same fixed points.
+Reindexing preserves $\sum_i v_i v_{\sigma(i)}$ and
+$\sum_i v_i^2v_{\sigma(i)}^2$ upon reversing $\sigma$.
+The sum of the target squares is $c$ for either permutation.
+In Lemma~\ref{lem:quartics} the difference therefore reduces to the term
+in $w_i^2=n^2v_i^2-4ns v_i+4s^2$ that is linear in $v_i$.
+Its coefficient gives $-16ns E_\sigma$.
+Expanding the four summands of $E_\sigma$ on a four-cycle gives the factorization.
+\end{proof}
+
+If $q^2=r$, then $q\circ r=q^{-1}$. In this case $E_q=0$ makes the
+two diagonal conditions coincide. M\"uller's order-five permutation has
+one-line notation $(1,4,2,0,3)$ and satisfies $q^2=r$.
+For the transpose, reflect the original vector across $\mathbf 1^\perp$,
+permute it and rescale it. The resulting vector has middle coordinate $1$ and one signed four-cycle
+$(x,y,-x,-y)$. The equation $x^{-2}+y^{-2}=10$ for its nonzero
+coordinates also follows from the block formula below.
+
+\section{Balanced blocks}
+\label{sec:blocks}
+
+A block of length $2h$ occupies positions $i_1,\ldots,i_h$ and their
+mirrors. The cycle of $q$ visits the positions in the order
+\[
+ i_1,\ldots,i_h,r(i_1),\ldots,r(i_h),
+\]
+and the coordinates of $v$ in this order are
+$(a_1,\ldots,a_h,-a_1,\ldots,-a_h)$. Thus $q^h=r$ on the block.
+We use four-blocks $(x,y,-x,-y)$ and harmonic six-blocks
+$(a,b,d,-a,-b,-d)$ with $ab+bd=ad$.
+For nonzero $a,b,d$ the latter relation is $1/b=1/a+1/d$.
+
+For odd $n$ the centre is the middle position, fixed by $q$ and carrying
+the value $1$. For even $n$ the centre consists of four positions
+$g<f<r(f)<r(g)$. The permutation fixes $f$ and cycles
+$g\longrightarrow r(g)\longrightarrow r(f)\longrightarrow g$.
+In slot order $(g,f,r(f),r(g))$ the four values are $(B,A,B-2A,-A)$.
+Here $A,B$ denote the two scalar parameters of the even centre.
+
+\begin{proposition}[Block calculus]\label{prop:block}
+Let $v$ consist of one centre and disjoint blocks as above.
+For each block $J$ put $c_J=\sum_{i\in J}v_i^2$ and
+$P_J=\sum_{i\in J}v_i^2v_{q(i)}^2$. Then
+\begin{equation}\label{eq:block}
+ D_q(v)=D_{q\circ r}(v)=4n\,\Gamma(v),\qquad
+ \Gamma(v)=K_0+\sum_J(nP_J-\kappa c_J).
+\end{equation}
+For the odd centre $(\kappa,K_0)=(n-4,0)$. For the even centre,
+\begin{align*}
+ \kappa&=(n-2)A^2+4AB-2B^2,\\
+ K_0&=-(A-B)^2\bigl[(n+12)A^2+2(n-4)AB-(n-4)B^2\bigr].
+\end{align*}
+A four-block contributes $2g(x,y)$ to $\Gamma$, where
+\[
+ g(x,y)=2n x^2y^2-\kappa(x^2+y^2).
+\]
+\end{proposition}
+
+\begin{proof}
+Take $\sigma=q$ or $q\circ r$. Each has exactly one fixed position. Let
+$u$ be its value and write
+\[
+ U=\sum_i v_i v_{\sigma(i)},\qquad
+ T=\sum_i v_i v_{\sigma(i)}^2,\qquad
+ P=\sum_i v_i^2v_{\sigma(i)}^2.
+\]
+Expanding the square in Lemma~\ref{lem:quartics}, using that
+$\sum_i v_{\sigma(i)}^2=c$ and $\sum_i v_{\sigma(i)}=s$, gives
+\begin{equation}\label{eq:moments}
+ \frac{D_\sigma}{4n}=nP-4sT+c(2U-nu^2+2su).
+\end{equation}
+On a signed block the contributions to $s$ and $T$ cancel in opposite
+pairs. For $\sigma=q$ the contribution to $U$ is zero on a four-block
+and is $2(ab+bd-ad)=0$ on a harmonic six-block.
+Replacing $q$ by $q\circ r$ negates the target coordinate on each
+block. It preserves $P_J$ and still gives zero for the block moments
+$U$ and $T$.
+
+Denote the centre moments by $c_0,U_0,T_0,P_0$. Thus $s$, $U$ and $T$
+come entirely from the centre, while $c=c_0+\sum_J c_J$ and
+$P=P_0+\sum_J P_J$. Equation~\eqref{eq:moments} now has the form
+\eqref{eq:block} with
+\[
+ \kappa=nu^2-2su-2U_0,\qquad
+ K_0=nP_0-4sT_0-\kappa c_0.
+\]
+For the odd centre $s=u=c_0=U_0=T_0=P_0=1$. For the even centre
+$s=2(B-A)$ and $c_0=6A^2-4AB+2B^2$. The pairs $(u,U_0)$ are
+$(A,3A^2-4AB+B^2)$ for $q$ and $(-A,B^2-A^2)$ for $q\circ r$.
+The two remaining moments agree for both permutations,
+\begin{align*}
+ T_0&=B^3-3AB^2+5A^2B-3A^3,\\
+ P_0&=A^4+(A^2+B^2)(B-2A)^2+A^2B^2.
+\end{align*}
+Substitution gives the asserted constants for both diagonals, for any
+number of blocks. Finally a four-block has
+$c_J=2(x^2+y^2)$ and $P_J=4x^2y^2$.
+\end{proof}
+\begin{theoremA}\label{thm:one}
+For $n=4m+1$, $m\ge1$, take the odd centre and $m$ free four-blocks.
+Then $M_q(v)$ is Euler magic precisely on the absolutely irreducible
+hypersurface
+\[
+ F_m=\sum_{l=1}^m\bigl(2n x_l^2y_l^2-(n-4)(x_l^2+y_l^2)\bigr)=0 .
+\]
+For $m=1$ its locus with $xy\ne0$ has equation $x^{-2}+y^{-2}=10$.
+\end{theoremA}
+\begin{proof}
+The equation follows from Proposition~\ref{prop:block}, since $c\ge1$
+for real coordinates. For irreducibility over $\C$, write $d=n-4$ and
+view $F_m$ as a polynomial in $x_1$ with coefficients in the polynomial
+ring in the remaining variables. Its leading coefficient is
+$A=2ny_1^2-d$ and its constant term is
+$B=-dy_1^2+\sum_{l=2}^m g(x_l,y_l)$. The two roots of $A$ are simple.
+At either root $B$ is a nonzero polynomial, as setting the other blocks
+to zero gives $-d^2/(2n)$. Thus $A$ and $B$ are coprime and $-B/A$
+has a simple pole. A square in the fraction field has even valuation
+at that pole. Hence $Ax_1^2+B$ is irreducible over the fraction field
+and, by primitivity, over the polynomial ring. Dividing the one-block
+equation by $x^2y^2$ gives the last assertion.
+\end{proof}
+
+One can also group the four-block terms in pairs, imposing
+$g(x_i,y_i)+g(x_j,y_j)=0$ within each pair and reserving a triple when
+$m\ge3$ is odd. This suggests studying subvarieties of $F_m=0$ with
+separately coupled blocks. The proof below instead treats the whole
+sum at once and applies to all four congruence classes.
+\section{The uniform construction}\label{sec:uniform}
+
+For each residue class we fix the centre, any harmonic six-block, and a
+constant $k$ as in Table~\ref{tab:uniform-templates}. The triple in the third
+column lists the first three entries of the six-block. All remaining
+positions form $m$ free four-blocks $(x_l,y_l,-x_l,-y_l)$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\hline
+$n\bmod 4$ & Centre & Fixed triple & $m$ & $k$ \\
+\hline
+$0$ & core $(A,B)=(1,2/5)$ & --- & $(n-4)/4$ & $1$ \\
+$1$ & middle & --- & $(n-1)/4$ & $1$ \\
+$2$ & core $(A,B)=(1,1/3)$ & $(2,6/5,3)$ & $(n-10)/4$ & $n$ \\
+$3$ & middle & $(3,15/8,5)$ & $(n-7)/4$ & $n$ \\
+\hline
+\end{tabular}
+\caption{Templates for the uniform construction.}\label{tab:uniform-templates}
+\end{table}
+
+Let $K$ be the value of $\Gamma$ when the free coordinates are zero and
+take $\kappa$ from Proposition~\ref{prop:block}. The equation $\Gamma=0$ is
+\[
+ K+2\sum_{l=1}^m\bigl(2n x_l^2y_l^2-\kappa(x_l^2+y_l^2)\bigr)=0.
+\]
+Set
+\begin{equation}\label{eq:uniform-radius}
+ \rho=\frac{k^2K/2-m\kappa}{k^2\kappa-2n},\qquad
+ \alpha_l=2n y_l^2-\kappa,\qquad L=\kappa\rho-K/2.
+\end{equation}
+
+\begin{theoremB}\label{thm:uniform}
+For each template with $m\ge4$, let $y^0\in\mathbb Q^m$ satisfy
+$\sum_l(y_l^0)^2=\rho$, and put $p=(1/k,\ldots,1/k)$. Such a point
+$y^0$ exists. For directions $w,d\in\mathbb Q^m$, set
+\begin{equation}\label{eq:uniform-reflections}
+ y=y^0-2\frac{y^0\cdot w}{w\cdot w}\,w,
+ \qquad x=p-2\frac{\langle p,d\rangle_\alpha}
+                         {\langle d,d\rangle_\alpha}\,d,
+ \qquad \langle u,z\rangle_\alpha=\sum_l\alpha_l u_lz_l .
+\end{equation}
+Wherever the two denominators are nonzero, the resulting $M_q(v)$ is
+Euler magic. On a nonempty Zariski-open subset of the space of
+directions it is proper. With a suitable rational $w$ fixed, an affine
+line of directions $d(t)$ gives a family as in Theorem~\ref{thm:families}
+with $\deg v_n\le2$ and matrix entries of degree at most four.
+\end{theoremB}
+
+\begin{proof}
+\emph{Rational points and the diagonal conditions.}
+Substituting the four templates in \eqref{eq:uniform-radius} gives, in
+the order of the residue classes,
+\begin{align*}
+ \rho_0&=\frac{625n^2-2212n+6048}{100(25n+18)},\\
+ \rho_1&=\frac{(n-4)(n-1)}{4(n+4)},\\
+ \rho_2&=\frac{323468n^3+84343n^2+22050n-18000}{900n(9n^2-8n-18)},\\
+ \rho_3&=\frac{19649n^3+9588n^2+176n-448}{64n(n^2-4n-2)} .
+\end{align*}
+The first admissible dimensions are $20,17,26,23$, respectively.
+Each displayed numerator and denominator has positive coefficients
+after substituting $n=n_{\min}+h$ and expanding. For $\rho=a/b$ with
+$a,b$ positive integers, represent $ab$ as a sum of four integer
+squares by Lagrange's theorem. Dividing the four integers by $b$ and
+adjoining $m-4$ zero coordinates gives $y^0$.
+
+On the sphere $\sum_l y_l^2=\rho$, the diagonal condition becomes
+$\sum_l\alpha_l x_l^2=L$. Equation~\eqref{eq:uniform-radius} gives
+$\sum_l\alpha_l p_l^2=(2n\rho-m\kappa)/k^2=L$. The first reflection
+preserves the sphere and the second preserves this quadratic equation.
+Proposition~\ref{prop:block} now gives both diagonal identities. The
+fixed centre contains the entry $1$, so $v\ne0$ at every rational
+parameter where \eqref{eq:uniform-reflections} is defined.
+
+\smallskip
+\emph{Quadratics vanishing on the reflected family.}
+Write $S(y)=\sum_l y_l^2-\rho$. We claim that if a polynomial
+$P(x,y)\in\mathbb C[x,y]$ of total degree at most two vanishes
+identically after \eqref{eq:uniform-reflections}, then
+$P=\lambda S$ for a constant $\lambda$. The sphere is irreducible
+over $\mathbb C$, since the degree-two part of a product of two
+affine linear forms has rank at most two. In its function field $F$,
+each $\alpha_l$ is nonzero: $2ny_l^2-\kappa$ is not a scalar multiple
+of $S$. The generic fibre is the quadric with equation
+$Q(x)=\sum_l\alpha_l x_l^2-L=0$. Its quadratic part has rank $m$,
+so $Q$ is irreducible even over an algebraic closure of $F$.
+
+For any symmetric bilinear form $B$ and points $a,b$ of equal norm,
+$B(a-b,a-b)=2(B(a,a)-B(a,b))$. Reflection of $a$ in direction $a-b$
+therefore reaches $b$ whenever this expression is nonzero. For the
+sphere at $a=y^0$ and for the generic fibre at $a=p$, the exclusion is
+a proper hyperplane section: the linear functional $B(a,\cdot)$ is
+nonzero, and neither quadric is contained in a hyperplane. Thus the
+first reflection is dominant on the sphere and the second is dominant
+on the generic fibre. A polynomial vanishing on the reflected
+parameters consequently vanishes on that fibre.
+
+The ideal of this fibre over $\overline F$ is generated by $Q$.
+Since $\deg_x P\le2$, the image of $P$ in $\overline F[x]$ is $hQ$
+for some $h\in\overline F$. Write $a_i$ for the coefficient of $x_i^2$
+in $P$. The total degree bound makes each $a_i$ a constant, and
+$a_i=h\alpha_i$ for all $i$. If $h\ne0$, all $a_i$ are nonzero.
+For distinct $i,j$, the quadratic $a_i\alpha_j-a_j\alpha_i$ then
+vanishes on the sphere, so it is a constant multiple of $S$. Comparing
+the square of a third coordinate makes the multiple zero. The
+coefficient of $y_i^2$ then gives $a_j=0$, a contradiction.
+It follows that $P$ maps to zero in $F[x]$. Its coefficients as a
+polynomial in $x$ all belong to $(S)\subset\mathbb C[y]$. By the total
+degree bound, only the constant-in-$x$ coefficient can be nonzero,
+and it must be a scalar multiple of $S$. This proves the claim.
+
+\smallskip
+\emph{The signed entry comparisons.}
+Column permutation preserves properness, so compare two distinct cells
+of $A=H(\mathbf 1)H(v)$ and let
+$D=A_{ij}-\epsilon A_{uv}$, $\epsilon\in\{1,-1\}$.
+By \eqref{eq:entries}, the $c=v^{\mathsf T}v$ terms in $D$ give the
+same coefficient to each $x_l^2$ and $y_l^2$. Here $s=\sum_i v_i$ is
+constant because each free block sums to zero. The two products
+$v_i v_j$ and $v_u v_v$ can alter at most two pure-square coefficients
+in total. For $m\ge4$ some $x_a^2$ and some $y_b^2$ thus have the
+same coefficient. If $D=\lambda S$, these coefficients are $0$ and
+$\lambda$, respectively. Hence an identically vanishing signed difference
+on the reflected family must already vanish in the unrestricted
+coordinates.
+
+To test the latter possibility uniformly in $n$, retain all fixed
+positions and each free block containing one of $i,j,u,v$, and complete
+this choice to four free blocks. Set the omitted free coordinates to
+zero. The two cells stay distinct. Formula~\eqref{eq:entries} in the
+retained positions is exactly its four-block version with the
+\emph{original} dimension $n$ as coefficient. Thus an identity in
+any larger template would yield one of the four-block identities.
+This specialization takes place in the ambient polynomial ring.
+
+In four blocks there are eight free variables. Each cell is a linear
+combination of the $45$ monomials of total degree at most two, with
+coefficients affine in a formal dimension $N$. For each unordered pair
+of cells and each sign, the first certificate solves the $45$ affine
+equations obtained by equating those coefficients.
+The second constructs $H(v)$ directly at the points
+$0,\,\pm e_i,\,e_i+e_j$ ($i<j$). These evaluations determine a
+quadratic by recovering its constant, linear, square and mixed
+coefficients. At each point it compares the entries
+$NH(v)_{ij}-2\sum_l H(v)_{lj}$, again solving linear equations in $N$.
+Both procedures give the positive integer roots in each residue class
+shown below. No signed pair is an identity for every $N$.
+\begin{center}
+\begin{tabular}{@{}crrc@{}}
+\hline
+$N\bmod4$ & Cells & Signed pairs & Positive roots in class \\
+\hline
+$0$ & $400$ & $159{,}600$ & $4,8$ \\
+$1$ & $289$ & $83{,}232$ & none \\
+$2$ & $676$ & $456{,}300$ & $2,6,10$ \\
+$3$ & $529$ & $279{,}312$ & none \\
+\hline
+\end{tabular}
+\end{center}
+Each procedure makes $978{,}444$ comparisons. The supplement includes
+both implementations in its \texttt{theorem-b} directory. Each root
+lies below the first admissible dimension of its own template.
+Every signed difference therefore pulls back to a nonzero rational
+function of $(w,d)$ for every admissible $n$.
+
+There is also a short way to check the exclusions in the table.
+In the order $x_1,y_1,\ldots,x_4,y_4$, evaluate each signed difference at
+\[
+ (17,3,37,23,41,11,29,19),\qquad (7,-23,11,29,-19,3,31,-5).
+\]
+An identity must vanish at both points. Solving the resulting two affine
+equations in $N$ for each signed pair leaves exactly the same candidate
+dimensions in the indicated classes. This rules out every admissible
+dimension. Establishing an identity at a surviving dimension uses the
+full coefficient or interpolation calculation.
+
+\smallskip
+\emph{A polynomial family of vector degree at most two.}
+In the open set of proper parameters impose also
+$\alpha_1\cdots\alpha_m\ne0$ and $\langle p,d\rangle_\alpha\ne0$.
+Dominance on the sphere shows that each $\alpha_i$ is generically
+nonzero. At such a $y$, $d\mapsto\langle p,d\rangle_\alpha$ is a
+nonzero linear functional since $p_i=1/k$ for every $i$. These
+conditions and the two denominator conditions therefore define
+nonempty open sets in the affine space of directions. Their
+intersection with the proper locus contains a rational point
+$(w_*,d_*)$, since rational points of affine space are Zariski dense.
+
+Fix $w=w_*$, hence also $y$ and $\alpha$, and take
+$d(t)=d_*+te$ with $e\in\mathbb Q^m$ linearly independent of $d_*$.
+Write $D(t)=\langle d(t),d(t)\rangle_\alpha$ and
+$B(t)=\langle p,d(t)\rangle_\alpha$. Then
+\[
+ x_i(t)=\frac{p_iD(t)-2B(t)d_i(t)}{D(t)} .
+\]
+Since $B(0)D(0)\ne0$, we have $[p-x(t)]=[d(t)]$ on an open
+set of the line. The right side varies with $t$, so $x(t)$ varies.
+The unscaled vector has a fixed centre coordinate $1$, hence its
+projective class varies as well. For real parameters the line $[v]$
+is the unique one-dimensional eigenspace of $H(v)$, since $n>2$.
+As $H(\mathbf 1)$ and the column permutation are fixed and invertible,
+the resulting matrix therefore varies up to scalar multiplication.
+
+Multiplication of the entire vector by $D(t)$ gives polynomial
+coordinates of degree at most two. Divide by their polynomial gcd in
+$\mathbb Q[t]$, then clear constant denominators. The resulting
+$v_n\in\mathbb Z[t]^n$ still has degree at most two and its
+coordinates have no common complex zero. The scaling at $t=0$ is
+nonzero, since the centre coordinate before the gcd division is
+$D(0)\ne0$. Thus every signed difference of distinct entries is
+nonzero at $t=0$, and can vanish at only finitely many parameters.
+The Gram and diagonal identities extend across cleared poles as
+polynomial identities, using $H(\lambda v)=\lambda^2H(v)$.
+At every real $t$ the squared norm is positive. Finally, each matrix
+entry is quadratic in the vector coordinates, giving degree at most four.
+\end{proof}
+\subsection*{An example in order seventeen}
+At $n=17$ take $m=4$, $k=1$ and $\kappa=13$. Choose
+\[
+ y=\tfrac1{21}(5,7,17,27),\qquad p=(1,1,1,1),\qquad d_*=(-4,4,-1,-2).
+\]
+Here $y\cdot y=52/21=\rho$. Taking $y^0=y$ and $w=(7,-5,0,0)$ in the first reflection fixes $y$. The weights satisfy $441(\alpha_1,\ldots,\alpha_4)
+=(-4883,-4067,4093,19053)$. In the second reflection
+of \eqref{eq:uniform-reflections} the multiplier
+$2\langle p,d_*\rangle_\alpha/\langle d_*,d_*\rangle_\alpha$ is $26/21$,
+so $21x=(125,-83,47,73)$.
+
+Let $q$ fix slot $8$ and act by the four cycles
+$(2j,2j+1,16-2j,15-2j)$ for $0\le j\le3$. Assigning the signed
+block entries in cycle order and multiplying the entire vector by $21$ gives
+\[
+ v=(125,5,-83,7,47,17,73,27,21,-27,-73,-17,-47,-7,83,-5,-125).
+\]
+Its squared norm is $62{,}729$. Formula~\eqref{eq:entries} with columns
+permuted by $q$ gives the first four entries of row zero as
+$-146{,}288$, $395{,}292$, $-154{,}620$ and $-471{,}236$.
+The Gram matrix is $1{,}066{,}393^2 I_{17}$, both diagonal square sums
+are $1{,}066{,}393^2$, and the $289$ squared entries are distinct.
+
+Taking $d(t)=(-4+t,4,-1,-2)$ gives a polynomial vector of degree at most
+two after clearing the reflection denominator. Indeed, $[d(t)]$ varies
+and can be recovered generically as $[p-x(t)]$. The centre fixes the
+scale before clearing denominators, so the family varies projectively.
+The proper specialization at $t=0$ excludes every identically vanishing
+signed collision.
+\section{The remaining families and their certificates}\label{sec:finite}
+Theorem~\ref{thm:uniform} applies to $17,20,21$ and every $n\ge23$.
+Table~\ref{tab:finite} gives the complement in the range of
+Theorem~\ref{thm:families}. The degree $e$ is that of the vector
+$v_n(t)$, the maximum of the degrees of its coordinates.
+\begin{table}[ht]
+\centering
+\caption{Finite polynomial families. In every row $t=2$ gives a proper matrix.}
+\label{tab:finite}
+\begin{tabular}{@{}lrr@{}}\toprule
+Orders $n$ & $e$ & Interpolation points $4e+1$\\\midrule
+$5$ & 4 & 17\\
+$8,10,11,14$ & 8 & 33\\
+$9,12,13,15,16,18,19,22$ & 2 & 9\\\bottomrule
+\end{tabular}
+\end{table}
+
+At $n=5$ we use M\"uller's polynomial vector. At the eight orders in the
+last row, the vector comes from the templates of Section~\ref{sec:uniform}
+with two or three free four-blocks. Here one may choose $k$ for the individual
+dimension, exhibit a rational point on the sphere and check a single line
+through the second quadric.
+
+The four degree-eight families come from asymptotic directions on balanced
+templates. Write $F$ for the remaining quartic, $p$ for a rational point on it,
+and expand
+\[
+ F(p+\lambda d)=\lambda F_1(d)+\lambda^2 F_2(d)
+                 +\lambda^3 F_3(d)+\lambda^4 F_4(d).
+\]
+When $F_1=F_2=0$ and $F_4\ne0$, the fourth intersection of the line with
+the quartic occurs at $p-(F_3/F_4)d$. In order eight we use two four-cycles
+with $q^2=r$, imposing $a+c=b+d$ on each so that Lemma~\ref{lem:inverse}
+applies. In order ten we use a translated harmonic six-block and a
+translated four-block. In order eleven the odd centre is joined to a
+harmonic triple $(3\lambda,2\lambda,6\lambda)$ and a translated four-block.
+In order fourteen the even core is joined to that harmonic triple and an
+untranslated four-block. The accompanying polynomial coordinates suffice
+to verify each resulting family directly.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:families}]
+The certificate for each order in Table~\ref{tab:finite} lists $q_n$, the coefficients of
+each coordinate of $v_n(t)$ in ascending powers of $t$, and the primitive
+matrix at $t=2$. The verifier checks that $q_n$ is a permutation and
+that the coordinates of $v_n$ have constant gcd in $\Q[t]$. Thus
+$v_n(t)$ is nonzero for every complex $t$. The Gram identity follows
+from $H(v)^2=(v^{\mathsf T}v)^2I$.
+
+Each diagonal defect has degree at most $4e$. Direct multiplication of
+the two Householder matrices gives zero for both defects at every
+integer from $-2e$ to $2e$, hence both vanish identically. At $t=2$,
+division by the gcd of the integer entries gives the recorded matrix.
+Counting its squared entries gives exactly $n^2$ distinct values.
+Consequently each signed difference of distinct entries is a nonzero
+polynomial, and only finitely many parameters can be improper.
+Finally $v_n(2)$ and $v_n(3)$ are not proportional, as witnessed by a
+nonzero two-by-two minor. The normalized reflection determines the
+line spanned by $v_n$; even up to sign its simple eigenspace is unique
+when $n>2$. Thus the matrix varies up to scalar multiplication.
+Theorem~\ref{thm:uniform} gives $e\le2$ throughout its range. The
+remaining dimensions $n\ge15$ in Table~\ref{tab:finite} are
+$15,16,18,19,22$, all with $e=2$. Every entry in the table has $e\le8$.
+This completes the proof, including the degree bounds.
+\end{proof}
+
+\section{Existence by order}\label{sec:class}
+\begin{corollary}\label{cor:class}
+A proper integer Euler magic matrix of positive order $n$ exists
+if and only if $n=1$ or $n\ge4$.
+\end{corollary}
+\begin{proof}
+The matrix $[1]$ gives order one. At order two, equality between the first
+row square sum and the main diagonal square sum forces
+$M_{0,1}^2=M_{1,1}^2$. This violates properness.
+M\"uller proves that no rational Euler magic matrix exists at order
+three~\cite[Theorem~1.2]{muller}. Euler's order-four matrix appears
+in~\cite[\S1]{muller}. Theorem~\ref{thm:families} supplies integer
+specializations in order five and every order at least eight.
+An order-six matrix with $\gamma=18{,}500$ is given
+in~\cite[Theorem~1.2]{six}. The author found the following order-seven witness in a search suggested by
+M\"uller's near-misses and communicated it to him on 2 September 2026.
+M\"uller subsequently reported finding an equivalent example in his own search.
+The matrix is
+\[
+\begin{pmatrix}
+-168&-294&-275&-134&-20&42&-46\\
+88&-307&166&158&230&-22&68\\
+56&98&-62&-109&314&-14&-292\\
+180&-146&130&-54&-242&-45&-280\\
+-118&24&-34&312&-36&260&-175\\
+142&18&-256&234&-27&-266&-16\\
+-327&4&148&52&-6&-264&-106
+\end{pmatrix}.
+\]
+Direct multiplication gives $MM^{\mathsf T}=461^2 I_7$. The main and
+reverse diagonal square sums are both $461^2$, and the 49 absolute
+values are distinct. These four small witnesses are also given as
+integer arrays in the supplement.
+\end{proof}
+
+On 3 September 2026 M\"uller reported an independent exact check of the
+displayed witness. Kishore \cite[Theorem~1.1]{kishore} publicly released an equivalent matrix
+on 27 November 2026. Transposition, row and column sign changes and a
+simultaneous permutation commuting with reversal take his matrix to the
+one displayed above. The supplement checks this identity entry by entry.
+The author's own supplement became public on 6 December. The September
+communication documents possession at that date. These records do not
+establish who first found the matrix or whether it passed between authors.
+
+\begin{corollary}\label{cor:real}
+For $n=5$ and every $n\ge8$, there is a projectively nonconstant
+polynomial family of the prescribed form that is proper for every
+real parameter. If the vector in Theorem~\ref{thm:families} has degree
+$e$, the new vector has degree at most $2e$ and its matrix entries
+have degree at most $4e$. In particular the bounds for $n\ge15$ are
+four and eight, respectively.
+\end{corollary}
+\begin{proof}
+Each signed difference of two distinct entries of the original matrix
+is a nonzero real polynomial. The union $E$ of their real root sets is
+finite. Take an integer $T$ above every root in $E$, using $T=0$ if
+$E$ is empty, and replace $v_n(t)$ by $v_n(T+t^2)$. The Gram and
+diagonal identities persist under substitution, and $T+t^2$ avoids $E$
+for all real $t$. A common complex zero of the new coordinates would
+give a common complex zero of the old ones at its image. The
+substitution is injective on $\Q(t)$, so a nonconstant ratio of
+matrix entries stays nonconstant. The vector degree at most doubles,
+and $H(v)$ is quadratic in the vector coordinates.
+\end{proof}
+
+\section{Geometry of the balanced quartic}\label{sec:geometry}
+\begin{proposition}\label{prop:geometry}
+For each template of Theorem~\ref{thm:uniform}, the closure of the
+fixed-$k$ reflection image in the block coordinates is rational over
+$\Q$ of dimension $2m-2$. For $n=4m+1$ and $m\ge4$, the entire affine
+quartic $F_m=0$ of Theorem~\ref{thm:one} is unirational over $\Q$.
+Its rational points yielding proper matrices are Zariski dense.
+\end{proposition}
+
+\begin{proof}
+The directions in \eqref{eq:uniform-reflections} are projective. On the
+open set where both reflections move their base points, the image
+recovers the directions as $[y^0-y]$ and $[p-x]$. This open set is
+nonempty by the dominance on the sphere and its generic fibre proved
+above. The fixed-$k$ image closure is therefore birational over $\Q$ to
+$\mathbb P^{m-1}\times\mathbb P^{m-1}$. The dimension is preserved on
+passing to projective matrices. Removing the fixed outer factors recovers
+$[H(v)]$, whose simple eigenspace is $[v]$ where $v^{\mathsf T}v\ne0$.
+The fixed coordinate $1$ then determines $v$.
+
+For $n=4m+1$ put $\kappa=n-4$. Here $K=0$, and
+\eqref{eq:uniform-radius} gives
+\[
+ \rho(k)=\frac{m\kappa}{2n-\kappa k^2}.
+\]
+Choose $y^0$ of squared norm $\rho(1)$ as in
+Theorem~\ref{thm:uniform}. Vary $(k,z)$ on the conic
+$\kappa k^2+(2n-\kappa)z^2=2n$. Its projective closure is smooth
+and has the rational point $(k,z)=(1,1)$, hence is rational over $\Q$.
+Where $kz\ne0$, the vector $y^0/z$ has squared norm $\rho(k)$.
+Use it as the first base point and $p(k)=(1/k,\ldots,1/k)$ as the
+second. The same reflections map the product of this conic and the two
+projective direction spaces rationally into $F_m=0$.
+
+This map is generically finite onto its image. Indeed, from
+$R=\sum_l y_l^2$ one recovers
+\[
+ z^2=\frac{\rho(1)}{R},\qquad
+ k^2=\frac{2n-m\kappa/R}{\kappa}.
+\]
+For each of the at most four choices of $(k,z)$ the moving directions
+are recovered as $[y^0/z-y]$ and $[p(k)-x]$. Both are defined on a
+nonempty open set, as is already seen at $(k,z)=(1,1)$.
+Thus the image has dimension $1+2(m-1)=2m-1$. Its closure fills
+the irreducible hypersurface of Theorem~\ref{thm:one}, proving
+unirationality. The properness conditions define an open set on that
+hypersurface, and Theorem~\ref{thm:uniform} supplies a point in it at
+$k=1$. Rational points of the rational source are Zariski dense on the
+preimage of this open set, proving the claimed density.
+\end{proof}
+
+\section{Two-reflection families in orders six and seven}
+The question left by Theorem~\ref{thm:families} is whether orders six and
+seven admit a nonconstant family of the prescribed form, proper at a
+generic parameter. M\"uller has supplied an individual proper order-seven
+example of that form (personal communication, September 2026).
+A rational point alone does not supply a rational curve of proper
+examples through it.
+
+At $n=7$ the odd centre and a single untranslated harmonic block give
+a concrete obstruction. Write $b=ad/(a+d)$ for the middle value of the
+triple $(a,b,d)$, assuming the entries are nonzero. Substitution in
+Proposition~\ref{prop:block} gives, with $X=1/a$ and $Y=1/d$,
+\[
+ X^2+XY+Y^2=14/3.
+\]
+Indeed $a^2+b^2+d^2=(a^2+ad+d^2)^2/(a+d)^2$ and
+$a^2b^2+b^2d^2+d^2a^2=2a^2d^2(a^2+ad+d^2)/(a+d)^2$.
+For rational $X,Y$, scale out their common power of $2$ so they are
+both $2$-integral and at least one is a unit. Their quadratic form
+is then odd, so its original $2$-adic valuation was even. But
+$v_2(14/3)=1$. This excludes the indicated nondegenerate template.
+Other permutations or translated blocks lead to different equations.
+We leave the existence of nonconstant families in the prescribed form
+at both orders open.
+
+\section*{Computational supplement}
+The Python verification code and its exact certificates are archived
+at commit \texttt{a36f6ff0eb11} in the GitHub repository
+\begin{center}
+\href{https://github.com/Bome2017/euler-magic-householder-families/tree/a36f6ff0eb1192a540246ba8a96f2a1f0a527930}{\texttt{github.com/Bome2017/euler-magic-householder-families}}.
+\end{center}
+\noindent From its \texttt{supplement/} directory, run
+\mbox{\texttt{python3 -B verify\_all.py}} with Python~3.9 or later and SymPy installed.
+The finite data are in \texttt{finite/certificates.json}
+relative to that directory.
+The program reconstructs the thirteen finite families, checks the small
+integer witnesses and replays the symbolic block identities and both
+finite comparisons in the proof of Theorem~\ref{thm:uniform}.
+Both computations treat $n$ as an indeterminate. This archival edition includes the Python supplement and the standalone verifier
+\texttt{householder-independent-check.js}, runnable with Node.js. The
+latter independently reproduces the table of signed comparisons and
+checks the integer examples in orders seven and seventeen. It also
+performs a shorter exclusion test, described in
+Section~\ref{sec:uniform}.
+The classification is proved here by a written argument with exact
+computational certificates. A complete Lean formalization of this
+classification remains open.
+
+\section*{Acknowledgements}
+I thank Peter M\"uller for communicating his order-five family, for the
+order-seven Householder example, and for drawing my attention to Scott
+Duke Kominers's construction.
+
+\section*{AI assistance}
+ChatGPT contributed mathematical derivations, including work on the proofs,
+degree bounds and geometric extension. Claude assisted with research and
+computational verification. Codex replayed the certificate checks and helped
+prepare this revision. The author is responsible for the proofs, claims and
+citations.
+
+\begin{thebibliography}{9}
+\bibitem{kishore} A.~Kishore, \emph{A proper Euler magic matrix of order 7 and arithmetic
+obstructions}, Zenodo, version 1.0.0, 27 November 2026.
+\href{https://doi.org/10.5281/zenodo.24590093}{doi:10.5281/zenodo.24590093}.
+\bibitem{kominers} S. D. Kominers, \emph{A proper Euler magic matrix of order
+$5$}, preprint (2026), \href{https://arxiv.org/abs/2607.19416}{arXiv:2607.19416}.
+\bibitem{six} S. S. Mehat, \emph{A proper Euler magic matrix of order 6},
+preprint (2026), \href{https://arxiv.org/abs/2608.15318}{arXiv:2608.15318}.
+\bibitem{tensor} S. S. Mehat, \emph{Tensor constructions for Euler magic matrices
+and proper examples of orders 9, 27, 81 and 243}, preprint (2026),
+\href{https://arxiv.org/abs/2609.05530}{arXiv:2609.05530}.
+\bibitem{muller} P. M\"uller, \emph{On Euler's magic matrices of sizes 3
+and 8}, Acta Arith. \textbf{222} (2026), 71--82.
+\href{https://doi.org/10.4064/aa250422-2-8}{doi:10.4064/aa250422-2-8}.
+\end{thebibliography}
+\end{document}

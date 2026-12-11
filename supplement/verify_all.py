@@ -1,4 +1,4 @@
-"""Replay the stored certificates in this private classification package."""
+"""Replay the stored Householder polynomial certificates."""
 from pathlib import Path
 import json
 import subprocess

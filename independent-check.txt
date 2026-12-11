@@ -1,0 +1,17 @@
+Standalone exact comparison and order-seven and order-seventeen checks
+
+Run: node householder-independent-check.js
+The Python certificate replay is documented in README.md.
+
+Printed order 7: Gram, diagonals and 49 distinct squares pass.
+Additional order 17: Gram, diagonals and 289 distinct squares pass.
+45 evaluations; residue 0: [4,8]
+45 evaluations; residue 1: []
+45 evaluations; residue 2: [2,6,10]
+45 evaluations; residue 3: []
+978444 signed comparisons.
+2 evaluations; residue 0: [4,8]
+2 evaluations; residue 1: []
+2 evaluations; residue 2: [2,6,10]
+2 evaluations; residue 3: []
+978444 signed comparisons.

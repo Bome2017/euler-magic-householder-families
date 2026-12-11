@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: Please cite the public preprint. Identify the 11 December 2026 editorial revision if using this package.
+title: Verification materials for Householder Families of Proper Euler Magic Matrices
+type: dataset
+version: 1.1.0
+authors:
+- family-names: Mehat
+  given-names: Sanjit Singh
+  affiliation: Independent Researcher
+url: https://github.com/Bome2017/euler-magic-householder-families/releases/tag/v1.1.0
+preferred-citation:
+  type: article
+  title: Householder Families of Proper Euler Magic Matrices
+  authors:
+  - family-names: Mehat
+    given-names: Sanjit Singh
+    affiliation: Independent Researcher
+  journal: arXiv
+  year: 2026
+  doi: 10.48550/arXiv.2612.14690
+  url: https://arxiv.org/abs/2612.14690v1
+date-released: '2026-12-11'
+repository-code: https://github.com/Bome2017/euler-magic-householder-families
